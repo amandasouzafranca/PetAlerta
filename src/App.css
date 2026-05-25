@@ -1,0 +1,325 @@
+/* ==========================================================================
+   PALETA FOFINHA E MODERNA - REBOOT
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Quicksand', 'Segoe UI', sans-serif; /* Quicksand é uma fonte super fofa se instalada, senão usa variantes arredondadas */
+}
+
+body {
+  background-color: #fcf8f2; /* Creme aconchegante */
+  color: #4a3e3d; /* Marrom escuro suave em vez de preto rígido */
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  background-color: #ffffff;
+  box-shadow: 0 10px 30px rgba(139, 92, 26, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   HEADER CARISMÁTICO
+   ========================================================================== */
+.app-header {
+  background: linear-gradient(135deg, #ffb085 0%, #f28482 100%); /* Gradiente pêssego/coral fofo */
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+  box-shadow: 0 4px 15px rgba(242, 132, 130, 0.2);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.logo-emoji {
+  font-size: 2rem;
+  animation: balanço 2s infinite alternate;
+}
+
+.app-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.app-header p {
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+
+/* ==========================================================================
+   ESTILOS INTERNOS REUTILIZÁVEIS
+   ========================================================================== */
+.titulo-fofinho {
+  font-size: 1.3rem;
+  color: #f28482;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.secao-mapa, .secao-cadastro, .feed {
+  padding: 20px;
+}
+
+.secao-cadastro {
+  background-color: #fdf5f0;
+  border-radius: 24px;
+  margin: 10px 20px;
+  border: 1px dashed #ffcad4;
+}
+
+/* ==========================================================================
+   MAPA E COMPONENTES
+   ========================================================================== */
+.mapa-container {
+  width: 100%;
+  height: 230px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid #fbc4ab;
+}
+
+.botao-gps {
+  width: 100%;
+  background-color: #ffffff;
+  color: #f28482;
+  border: 2px solid #ffcad4;
+  padding: 10px;
+  border-radius: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   FORMULÁRIO ADAPTADO (ELEMENTOS NOVOS)
+   ========================================================================== */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.campo-grupo-linha {
+  display: flex;
+  gap: 10px;
+}
+
+.formulario input, .formulario select, .textarea-fofinho {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #fbc4ab;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  background-color: white;
+  color: #4a3e3d;
+  outline: none;
+}
+
+.textarea-fofinho {
+  height: 80px;
+  resize: none;
+}
+
+.container-fotos-inputs {
+  background-color: #ffffff;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid #fbc4ab;
+}
+
+.container-fotos-inputs label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #f28482;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.input-foto-item {
+  margin-bottom: 6px !important;
+  font-size: 0.85rem !important;
+  padding: 8px !important;
+}
+
+.botao-enviar-fofinho {
+  background: #f28482;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(242, 132, 130, 0.3);
+}
+
+/* ==========================================================================
+   GRADE DINÂMICA DE FOTOS E CARDS MODERNOS
+   ========================================================================== */
+.card-pet-moderno {
+  background-color: white;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #f5ebe0;
+  box-shadow: 0 8px 20px rgba(139, 92, 26, 0.04);
+  margin-bottom: 20px;
+}
+
+/* Controle inteligente de exibição baseado no número de fotos cadastradas */
+.galeria-fotos {
+  display: grid;
+  gap: 2px;
+  background-color: #f5ebe0;
+  height: 220px;
+}
+
+.quantidade-1 { grid-template-columns: 1fr; }
+.quantidade-2 { grid-template-columns: 1fr 1fr; }
+.quantidade-3 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.quantidade-3 .foto-galeria-item:first-child { grid-row: span 2; }
+.quantidade-4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+
+.foto-galeria-item {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info-pet-moderno {
+  padding: 20px;
+}
+
+.info-pet-moderno h3 {
+  font-size: 1.5rem;
+  color: #4a3e3d;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.detalhe-item {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #6d5957;
+}
+
+/* BADGES FOFAS */
+.badge-fofinha {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge-fofinha.perdido { background-color: #ffe5ec; color: #fb6f92; }
+.badge-fofinha.encontrado { background-color: #e8f5e9; color: #2e7d32; }
+
+.botao-ligar {
+  display: block;
+  text-align: center;
+  background-color: #84a59d; /* Verde menta escuro moderno */
+  color: white;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 14px;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+/* Animação fofa da logo */
+@keyframes balanço {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
+}
+/* ==========================================================================
+   UPLOAD DE ARQUIVOS DO DISPOSITIVO
+   ========================================================================== */
+.container-fotos-upload {
+  background-color: #ffffff;
+  padding: 14px;
+  border-radius: 16px;
+  border: 2px dashed #fbc4ab;
+  text-align: center;
+}
+
+/* Esconde o input feio do HTML */
+.container-fotos-upload input[type="file"] {
+  display: none;
+}
+
+/* Cria o botão fofinho moderno no lugar */
+.botao-upload-estilizado {
+  display: inline-block;
+  background-color: #fff1f2;
+  color: #f28482;
+  border: 2px solid #ffcad4;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.botao-upload-estilizado:hover {
+  background-color: #ffe5ec;
+  transform: translateY(-1px);
+}
+
+/* Área das miniaturas prévias */
+.miniaturas-preview {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.item-miniatura {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #ffcad4;
+}
+
+.item-miniatura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Botãozinho de "X" vermelho para remover a foto da lista antes de postar */
+.botao-remover-foto {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background-color: rgba(242, 132, 130, 0.9);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
