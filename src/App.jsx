@@ -2,6 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import './App.css';
+import L from 'leaflet';
+import { createClient } from '@supabase/supabase-js';
+const SUPABASE_URL = "https://xklcyelnjdqxmkytbzii.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhrbGN5ZWxuamRxeG1reXRiemlpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4ODkwNTQsImV4cCI6MjA5NTQ2NTA1NH0.QpEx7Gw_5bE0raUI_iUgaxKDJvSQ0IWMhmt_-eOlCyI";
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let DefaultIcon = L.icon({
     iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
@@ -99,22 +104,26 @@ function App() {
     setFotosCarregadas(fotosCarregadas.filter((_, index) => index !== indexParaRemover));
   };
 
-  const lidarComCadastro = (e) => {
+ const lidarComCadastro = async (e) => {
     e.preventDefault();
+    
+    // Alerta de teste 1: O botão foi clicado?
+    console.log("Clique no botão detectado!");
+
     if (!coordenadasSelecionadas) {
-      alert("Por favor, selecione um local no mapa!");
+      alert("❌ Erro: Por favor, selecione um local clicando no mapa antes de enviar!");
       return;
     }
     if (!nome || !local || !contato) {
-      alert("Por favor, preencha os campos obrigatórios.");
+      alert("❌ Erro: Por favor, preencha os campos obrigatórios (Nome, Local e Contato).");
       return;
     }
 
-    // Se o usuário não upou nenhuma foto, coloca uma imagem padrão fofa
+    console.log("Dados validados com sucesso! Tentando enviar para o Supabase...");
+
     const fotosFinais = fotosCarregadas.length > 0 ? fotosCarregadas : ["https://placedog.net/502"];
 
     const novoPet = {
-      id: Date.now(),
       nome,
       status,
       local,
@@ -126,16 +135,29 @@ function App() {
       lng: coordenadasSelecionadas[1]
     };
 
-    setPets([novoPet, ...pets]);
-    
-    // Limpa o formulário inteiro
-    setNome('');
-    setLocal('');
-    setContato('');
-    setAcessorios('');
-    setCaracteristicas('');
-    setFotosCarregadas([]);
-    setCoordenadasSelecionadas(null);
+    try {
+      // Insere na tabela 'pets' do Supabase
+      const { error } = await supabase.from('pets').insert([novoPet]);
+      
+      if (error) throw error;
+
+      alert("✨ Alerta publicado com sucesso na nuvem!");
+      
+      // Limpa o formulário
+      setNome('');
+      setLocal('');
+      setContato('');
+      setAcessorios('');
+      setCaracteristicas('');
+      setFotosCarregadas([]);
+      setCoordenadasSelecionadas(null);
+      buscarPetsDoBanco();
+
+    } catch (erro) {
+      // Alerta de teste 2: O banco de dados recusou?
+      alert("❌ Erro do Banco de Dados: " + erro.message);
+      console.error(erro);
+    }
   };
 
   return (
