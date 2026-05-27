@@ -50,6 +50,26 @@ function App() {
     }, [centroMapa]);
     return null;
   }
+  // 1. ADICIONE ESTE ESTADO NO TOPO (junto com os outros states)
+  const [carregando, setCarregando] = useState(true);
+
+  // 2. COLE ESTA FUNÇÃO COMPLETA AQUI DENTRO DO APP:
+  const buscarPetsDoBanco = async () => {
+    try {
+      setCarregando(true);
+      const { data, error } = await supabase
+        .from('pets')
+        .select('*')
+        .order('created_at', { ascending: false }); // Traz os mais recentes primeiro
+
+      if (error) throw error;
+      setPets(data || []);
+    } catch (erro) {
+      console.error("Erro ao buscar dados do Supabase:", erro.message);
+    } finally {
+      setCarregando(false);
+    }
+  };
 
   function CliqueNoMapa() {
     useMapEvents({
@@ -75,6 +95,7 @@ function App() {
 
   useEffect(() => {
     capturarLocalizacaoUsuario();
+    buscarPetsDoBanco();
   }, []);
 
   // NOVA FUNÇÃO: Abre o seletor do dispositivo, lê os arquivos e limita em 4 fotos
